@@ -38,7 +38,7 @@ class ModelConfig:
             raise ModelConfigError("set AGENT_COURSE_PROVIDER or separate chat/embed provider variables")
         if not chat_model or not embed_model:
             raise ModelConfigError("set AGENT_COURSE_CHAT_MODEL and AGENT_COURSE_EMBED_MODEL")
-        supported = {"ollama", "openai", "openai-compatible", "openrouter", "anthropic", "gemini", "google"}
+        supported = {"lemonade", "ollama", "openai", "openai-compatible", "openrouter", "anthropic", "gemini", "google"}
         unknown = {value for value in (chat_provider, embed_provider) if value not in supported}
         if unknown:
             raise ModelConfigError(f"unsupported model provider: {sorted(unknown)[0]}")
@@ -57,6 +57,7 @@ class ModelConfig:
         if explicit:
             return explicit.rstrip("/")
         defaults = {
+            "lemonade": "http://127.0.0.1:13305/v1",
             "ollama": "http://127.0.0.1:11434",
             "openai": "https://api.openai.com/v1",
             "openai-compatible": "http://127.0.0.1:8000/v1",
@@ -79,12 +80,19 @@ class ModelConfig:
                 "tools": [{"type": "function", "function": tool}],
                 "options": {"temperature": 0, "num_predict": 96},
             }, {}
-        if provider in {"openai", "openai-compatible", "openrouter"}:
-            return f"{base}/chat/completions", {
+        if provider in {"lemonade", "openai", "openai-compatible", "openrouter"}:
+            prompt = "Use lookup_note to find the note on agent foundations."
+            payload = {
                 "model": self.chat_model, "temperature": 0, "max_tokens": 96,
-                "messages": [{"role": "user", "content": "Use lookup_note to find an agent foundations note; do not answer directly."}],
+                "messages": [{"role": "user", "content": prompt}],
                 "tools": [{"type": "function", "function": tool}], "tool_choice": "required",
-            }, self._bearer(self.chat_api_key)
+            }
+            if provider == "lemonade":
+                payload["max_tokens"] = 256
+                if self.chat_model == "Qwen3-0.6B-GGUF":
+                    payload["messages"][0]["content"] += " /no_think"
+                return f"{base}/chat/completions", payload, {}
+            return f"{base}/chat/completions", payload, self._bearer(self.chat_api_key)
         if provider == "anthropic":
             anthropic_tool = {"name": tool["name"], "description": tool["description"], "input_schema": tool["parameters"]}
             return f"{base}/v1/messages", {
@@ -103,8 +111,8 @@ class ModelConfig:
         base = self._base(provider, self.embed_base_url)
         if provider == "ollama":
             return f"{base}/api/embed", {"model": self.embed_model, "input": "agent model tools memory routing"}, {}
-        if provider in {"openai", "openai-compatible", "openrouter"}:
-            return f"{base}/embeddings", {"model": self.embed_model, "input": "agent model tools memory routing"}, self._bearer(self.embed_api_key)
+        if provider in {"lemonade", "openai", "openai-compatible", "openrouter"}:
+            return f"{base}/embeddings", {"model": self.embed_model, "input": "agent model tools memory routing"}, self._bearer(self.embed_api_key if provider != "lemonade" else None)
         if provider in {"gemini", "google"}:
             model = quote(self.embed_model, safe="")
             return f"{base}/models/{model}:embedContent", {"content": {"parts": [{"text": "agent model tools memory routing"}]}}, self._google_headers(self.embed_api_key)

@@ -6,7 +6,7 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, unquote, urlparse
-from urllib.request import ProxyHandler, Request, build_opener
+from urllib.request import Request, urlopen
 
 
 class _AnchorParser(HTMLParser):
@@ -73,7 +73,7 @@ def parse_ddg(body: bytes) -> list[dict]:
 
 def _fetch(url: str) -> bytes:
     request = Request(url, headers={"User-Agent": "AgentEngineeringCourse/0.1 (local educational search)"})
-    with build_opener(ProxyHandler({})).open(request, timeout=8) as response:
+    with urlopen(request, timeout=8) as response:
         return response.read(1_000_000)
 
 
@@ -103,12 +103,18 @@ def source_route(query: str, *, fetch=None, corpus_path: Path | None = None) -> 
             return "online", results
     except (OSError, ValueError, TypeError, KeyError):
         pass
-    corpus_path = corpus_path or Path(__file__).parent / "corpus" / "agent-basics.md"
+    note = bundled_note(corpus_path)
+    return ("offline", [note]) if note else ("", [])
+
+
+def bundled_note(corpus_path: Path | None = None) -> dict[str, str] | None:
+    """Read the packaged course note without accepting a path from a model."""
+    path = corpus_path or Path(__file__).parent / "corpus" / "agent-basics.md"
     try:
-        content = corpus_path.read_text(encoding="utf-8").strip()
-    except OSError:
-        return "", []
+        content = path.read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError):
+        return None
     if not content:
-        return "", []
-    return "offline", [{"title": "Bundled agent basics", "url": "course://corpus/agent-basics",
-                        "snippet": " ".join(content.split())[:240]}]
+        return None
+    return {"title": "Bundled agent basics", "url": "course://corpus/agent-basics",
+            "snippet": content[:240]}

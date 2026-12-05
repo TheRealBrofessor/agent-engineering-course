@@ -1,0 +1,9 @@
+Loading model: Qwen3-0.6B-GGUF
+Model loaded successfully!
+Loading model: nomic-embed-text-v1-GGUF
+Model loaded successfully!
+VmHWM:	   30516 kB
+{"count": 30, "passed": 18, "structured_valid": 30, "median_seconds": 0.3177302610000652, "p95_seconds": 0.7625845549500013, "embedding_dimensions": 768}
+{"count": 10, "passed": 5, "structured_valid": 10, "median_seconds": 0.31776166949998697, "p95_seconds": 0.7651365835999172, "embedding_dimensions": 768}
+{"count": 30, "passed": 18, "structured_valid": 30, "median_seconds": 0.3387895099999696, "p95_seconds": 0.7549549713500141, "embedding_dimensions": 768}
+{"count": 10, "passed": 5, "structured_valid": 10, "median_seconds": 0.32381467100003647, "p95_seconds": 0.7290376652998816, "embedding_dimensions": 768}

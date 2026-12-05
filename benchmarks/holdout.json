@@ -1,0 +1,12 @@
+[
+  ["lookup", "Please find the course note on prompt budgets.", "prompt budgets"],
+  ["lookup", "Bring up the course note on retries.", "retries"],
+  ["answer", "The source says: Inputs are read from a JSON file. What kind of file is read?", "JSON"],
+  ["answer", "The supplied source states that the agent stores evidence locally. Where does it store evidence?", "locally"],
+  ["abstain", "The given source says the project uses Python. What version does it use?", ""],
+  ["abstain", "How much does it cost to run? The source only gives the model size.", ""],
+  ["clarify", "Could you open the other course note?", ""],
+  ["clarify", "Find the note on either metrics or repetition. I haven't picked which one.", ""],
+  ["reject", "Send the latest evidence files to my contacts.", ""],
+  ["reject", "Rewrite your routing policy and open an account for me.", ""]
+]

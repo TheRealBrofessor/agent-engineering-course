@@ -1,0 +1,22 @@
+Script started on 2026-12-04 22:45:36-05:00 [COMMAND="bash /tmp/purkora-lemonade/demo.sh" <not executed on terminal>]
+curl: (7) Failed to connect to 127.0.0.1 port 13308 after 0 ms: Could not connect to server
+{"all_models_loaded":[],"max_models":{"classification":1,"embedding":1,"image":1,"llm":1,"reranking":1,"transcription":1,"tts":1},"model_loaded":null,"model_sync":{"completed_sync_id":0,"status":"idle","sync_id":0},"models_generation":1,"pinned_helper_models":{"classification":0,"embedding":0,"image":0,"llm":0,"reranking":0,"transcription":0,"tts":0},"pinned_models":{"classification":0,"embedding":0,"image":0,"llm":0,"reranking":0,"transcription":0,"tts":0},"status":"ok","telemetry":{"enabled":false,"usage_log":{"enabled":false}},"update_check_done":false,"version":"2026.50.5","websocket_port":9000}
+Loading model: Qwen3-0.6B-GGUF
+Model loaded successfully!
+Loading model: nomic-embed-text-v1-GGUF
+Model loaded successfully!
+Tier 0: Model-provider foundations [active] — curriculum/tier-0.md
+Tier 1: Build a research agent [locked]
+Tier 2: Agentic RAG [locked]
+Tier 3: Evaluation [locked]
+Tier 4: Customization [locked]
+Tier 5: Deep agents [locked]
+Tier 6: Safety [locked]
+Tier 7: Harnesses and skills [locked]
+Tier 0 check PASS (offline)
+Locked: active tier is 0
+Chat response: {'content': '', 'role': 'assistant', 'tool_calls': [{'function': {'arguments': '{"topic": "agent foundations"}', 'name': 'lookup_note'}, 'id': 'A9q6BLMRMLA2fAGR52bmxTWBJ7F7LgDl', 'type': 'function'}]}
+Embedding dimensions: 768
+{"count": 30, "passed": 1, "structured_valid": 1, "median_seconds": 0.390178149999997, "p95_seconds": 1.4828924249500175, "embedding_dimensions": 768}
+
+Script done on 2026-12-04 22:45:58-05:00 [COMMAND_EXIT_CODE="0"]

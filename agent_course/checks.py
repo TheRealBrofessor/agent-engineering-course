@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.request import ProxyHandler, Request, build_opener
 
-from .sources import source_route
+from .sources import bundled_note, source_route
 from .models import ModelConfig, ModelConfigError
 
 
@@ -36,20 +36,43 @@ def _call_post(post, url: str, payload: dict, headers: dict) -> dict:
         return post(url, payload)
 
 
-def check_tool_response(response: dict) -> bool:
+def lookup_foundations_note(response: dict) -> dict[str, str] | None:
+    """Resolve a valid structured lookup to the fixed bundled foundations note."""
     try:
-        ollama_calls = response.get("message", {}).get("tool_calls", [])
-        openai_calls = response.get("choices", [{}])[0].get("message", {}).get("tool_calls", [])
-        anthropic_calls = response.get("content", [])
-        gemini_calls = response.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        return (
-            any(item.get("function", {}).get("name") == "lookup_note" for item in ollama_calls)
-            or any(item.get("function", {}).get("name") == "lookup_note" for item in openai_calls)
-            or any(item.get("type") == "tool_use" and item.get("name") == "lookup_note" for item in anthropic_calls)
-            or any(item.get("functionCall", {}).get("name") == "lookup_note" for item in gemini_calls)
+        ollama_calls = response.get("message", {}).get("tool_calls") or []
+        choices = response.get("choices") or [{}]
+        openai_calls = choices[0].get("message", {}).get("tool_calls") or []
+        calls = [item.get("function", {}) for item in (*ollama_calls, *openai_calls)]
+        content = response.get("content") or []
+        calls.extend(
+            {"name": item.get("name"), "arguments": item.get("input")}
+            for item in content if isinstance(item, dict) and item.get("type") == "tool_use"
         )
-    except (AttributeError, TypeError):
-        return False
+        candidates = response.get("candidates") or [{}]
+        parts = candidates[0].get("content", {}).get("parts") or []
+        calls.extend(
+            {"name": item["functionCall"].get("name"), "arguments": item["functionCall"].get("args")}
+            for item in parts if "functionCall" in item
+        )
+        if len(calls) != 1 or calls[0].get("name") != "lookup_note":
+            return None
+        arguments = calls[0].get("arguments")
+        if isinstance(arguments, str):
+            arguments = json.loads(arguments)
+        if not isinstance(arguments, dict) or arguments.keys() != {"topic"}:
+            return None
+        topic = arguments["topic"]
+        if not isinstance(topic, str) or topic.strip().casefold() not in {
+            "agents", "agent foundations", "agent foundations note", "agent basics",
+        }:
+            return None
+        return bundled_note()
+    except (AttributeError, IndexError, TypeError, ValueError):
+        return None
+
+
+def check_tool_response(response: dict) -> bool:
+    return lookup_foundations_note(response) is not None
 
 
 def check_embedding_response(response: dict) -> bool:
@@ -80,7 +103,7 @@ def check_tier_zero(root: Path, *, post=None, search=None) -> CheckResult:
         provider_name = "Ollama" if config.chat_provider == "ollama" else config.chat_provider
         return CheckResult(False, "", (f"{provider_name} chat unavailable: {type(exc).__name__}",))
     if not check_tool_response(chat):
-        return CheckResult(False, "", ("Local Ollama model did not make a tool call to lookup_note",))
+        return CheckResult(False, "", (f"{config.chat_provider} model did not return a valid lookup_note tool call for the foundations note",))
     try:
         embedding = _call_post(post, embed_url, embed_payload, embed_headers)
     except (OSError, ValueError, TypeError) as exc:

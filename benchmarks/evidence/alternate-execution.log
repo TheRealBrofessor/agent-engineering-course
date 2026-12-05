@@ -1,0 +1,6 @@
+Loading model: Qwen3-4B-Instruct-2507-GGUF
+Model loaded successfully!
+Loading model: nomic-embed-text-v1-GGUF
+Model loaded successfully!
+{"count": 30, "passed": 27, "structured_valid": 30, "median_seconds": 1.2204165305000743, "p95_seconds": 3.0392402940500234, "embedding_dimensions": 768}
+{"count": 10, "passed": 9, "structured_valid": 10, "median_seconds": 1.1199420274999738, "p95_seconds": 3.14150403145004, "embedding_dimensions": 768}

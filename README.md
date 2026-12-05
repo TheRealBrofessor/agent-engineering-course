@@ -1,6 +1,6 @@
 # Agent Engineering Course
 
-Professor's **original, sequential agent-building course**. Each learner supplies their own model provider and model names. Zero API keys are required when using Ollama; hosted providers use the learner's own credentials. The separate NVIDIA workshop clone is background reference only; this project neither imports it nor reads its saved credentials.
+Purkora Agent Engineering Academy is a sequential, local-first course for building AI agents. The challenge setup uses Lemonade for local chat inference and embeddings and requires zero API keys. Ollama is an optional comparison runtime.
 
 ## Progression
 
@@ -17,23 +17,23 @@ Only the active tier can be checked or submitted; later tiers remain **locked**.
 | 6 | Safety | Runnable fixture gate |
 | 7 | Harnesses and skills | Runnable fixture gate |
 
-**Roadmap only means promotion fails closed**, even if you write a file for that tier. Future labs are separate builds, not falsely marked done.
+Live challenge validation focuses on Tiers 0 and 1. Tiers 2–7 have fixture-gated labs and automated checks.
 
 ## Start (Tier 0)
 
 Prerequisites: Python 3.12+ and a chat model with tool calling plus an embedding model exposed by your chosen provider. The preflight checks a real tool call and embedding. Search tries anonymous public websites, then a clearly marked bundled offline note if the websites fail. Public search sends a **static, non-sensitive course topic**, never your private notes. Credentials are supplied through environment variables; the course never reads `.env` files.
 
-Configure the models before checking Tier 0. `openrouter` and `openai-compatible` use OpenAI-style APIs; Anthropic and Gemini use their native request formats. Chat and embeddings may use different providers:
+Install [Lemonade for your platform](https://lemonade-server.ai/docs/guide/install/), start the server locally, and pull the course models.
 
 ```bash
-export AGENT_COURSE_CHAT_PROVIDER=openrouter
-export AGENT_COURSE_CHAT_MODEL=your-provider/model-id
-export AGENT_COURSE_EMBED_PROVIDER=openai-compatible
-export AGENT_COURSE_EMBED_MODEL=your-embedding-model
-export AGENT_COURSE_API_KEY=your-key
+lemonade pull Qwen3-0.6B-GGUF
+lemonade pull nomic-embed-text-v1-GGUF
+export AGENT_COURSE_PROVIDER=lemonade
+export AGENT_COURSE_CHAT_MODEL=Qwen3-0.6B-GGUF
+export AGENT_COURSE_EMBED_MODEL=nomic-embed-text-v1-GGUF
 ```
 
-Supported providers are `ollama`, `openai`, `openai-compatible`, `openrouter`, `anthropic`, and `gemini`/`google`. Use `AGENT_COURSE_CHAT_BASE_URL`, `AGENT_COURSE_EMBED_BASE_URL`, or `AGENT_COURSE_BASE_URL` for compatible gateways and self-hosted endpoints. Ollama requires no key; hosted providers generally do.
+The Lemonade adapter defaults to `http://127.0.0.1:13305/v1`. Existing provider integrations remain available for other course configurations. The challenge setup uses local models only.
 
 From this folder:
 
@@ -59,3 +59,13 @@ The Tier 1 grader executes **your own** Python file in a short-lived child with 
 Implementation evidence and a new-session prompt live in `PROGRESS.md` and `HANDOFF.md`. The [design](docs/superpowers/specs/2026-10-25-keyless-tiered-course-design.md) and [plan](docs/superpowers/plans/2026-10-25-keyless-tiered-course.md) explain the current scope.
 
 Made with ❤️ by Kool Kat Moe D 🐾🏴‍☠️❤️🏴‍☠️
+
+## Architecture
+
+The course CLI checks the current tier against a local completion ledger before it runs any validator. Tier 0 checks a local model's structured call to the packaged foundations note, an embedding response, and a labeled source route. Model requests go to the configured inference endpoint. Public source retrieval can use the system's network proxy and falls back to the bundled note. Tier 1 runs the learner's report agent against sourced and no-source fixtures, then checks its declared and observed citations. Explicit attestation and learner evidence are required before the ledger promotes a tier.
+
+The [CPU evaluation](BENCHMARK_REPORT.md) includes the original single-call baseline and a separate experiment that classifies requests before making a tool-enabled call. The experimental router is evaluated independently of course promotion.
+
+## License
+
+The course code and documentation are available under the [MIT License](LICENSE). Model weights are distributed separately under their own licenses.

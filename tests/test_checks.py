@@ -35,6 +35,10 @@ class TierZeroChecksTests(unittest.TestCase):
         self.assertFalse(check_tool_response({"message": {"content": "I would call lookup_note"}}))
         self.assertFalse(check_tool_response({"message": {"tool_calls": [{"function": {"name": "other"}}]}}))
 
+    def test_foundations_tool_blocks_an_arbitrary_file_target(self):
+        call = {"name": "lookup_note", "arguments": {"topic": "../outside.md"}}
+        self.assertFalse(check_tool_response({"message": {"tool_calls": [{"function": call}]}}))
+
     def test_embed_requires_nonempty_numeric_vector(self):
         self.assertTrue(check_embedding_response({"embeddings": [[0.1, 0.2]]}))
         self.assertFalse(check_embedding_response({"embeddings": [[]]}))

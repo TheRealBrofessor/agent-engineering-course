@@ -26,6 +26,20 @@ class ModelConfigTests(unittest.TestCase):
         self.assertEqual(embed_payload["model"], "text-embedding-3-small")
         self.assertEqual(embed_headers["Authorization"], "Bearer embed-key")
 
+    def test_lemonade_uses_keyless_local_endpoints(self):
+        env = {
+            "AGENT_COURSE_PROVIDER": "lemonade",
+            "AGENT_COURSE_CHAT_MODEL": "Qwen3-0.6B-GGUF",
+            "AGENT_COURSE_EMBED_MODEL": "nomic-embed-text-v1-GGUF",
+            "AGENT_COURSE_API_KEY": "unrelated-key",
+        }
+        with patch.dict(os.environ, env, clear=True):
+            config = ModelConfig.from_env()
+        self.assertEqual(config.chat_request()[0], "http://127.0.0.1:13305/v1/chat/completions")
+        self.assertEqual(config.embed_request()[0], "http://127.0.0.1:13305/v1/embeddings")
+        self.assertEqual(config.chat_request()[2], {})
+        self.assertEqual(config.embed_request()[2], {})
+
     def test_missing_configuration_fails_without_fallback_model(self):
         names = [
             "AGENT_COURSE_PROVIDER", "AGENT_COURSE_CHAT_PROVIDER",
