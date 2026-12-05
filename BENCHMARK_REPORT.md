@@ -80,4 +80,4 @@ The 4B checkpoint still rejected a valid note lookup and abstained on a developm
 
 ### Follow-up experiment
 
-Freeze the current router and scoring rules, then collect a new 100-prompt evaluation with 20 independently labeled prompts per task. Include requests near the boundaries between lookup, clarification, and rejection. Predefine acceptable answer variants before any run. Repeat the matched CPU benchmarks and report paired disagreements, false rejections, missed abstentions, unnecessary tool calls, and latency variability. Treat the existing ten-prompt holdout as previously inspected evidence.
+The [100-prompt CPU follow-up](FOLLOWUP_RESEARCH.md) freezes the router and scoring rules, reports paired outcomes for both checkpoints and runtimes, and links the dataset and raw evidence. The previous ten-prompt holdout remains a separate, previously inspected set.

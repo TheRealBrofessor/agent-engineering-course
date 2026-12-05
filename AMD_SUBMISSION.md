@@ -17,4 +17,5 @@ The two-stage CPU comparison scored 27/30 on the original prompts and 9/10 on th
 - [MIT License](LICENSE) and approved release link (pending).
 - [Recorded demo and raw results](benchmarks/evidence/).
 - [CPU-only Lemonade and Ollama comparison](BENCHMARK_REPORT.md), including limitations.
+- [100-prompt routing evaluation](FOLLOWUP_RESEARCH.md), including the frozen dataset and raw runs.
 - [Reproduction instructions](benchmarks/README.md).
