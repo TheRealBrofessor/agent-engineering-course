@@ -1,0 +1,6 @@
+Loading model: Qwen3-0.6B-GGUF
+Model loaded successfully!
+Loading model: nomic-embed-text-v1-GGUF
+Model loaded successfully!
+VmHWM:	   32060 kB
+/tmp/purkora-lemonade/routed.sh: line 16: /usr/bin/time: No such file or directory

@@ -1,0 +1,92 @@
+{
+  "sampled_peak_tree_rss_kib": 37920,
+  "requests": [
+    {
+      "phase": "model_cold",
+      "seconds": 2.785806171000104,
+      "response": {
+        "id": "chatcmpl-GSGTZOZVESGDFIVN7JM6FTYIU6",
+        "object": "chat.completion",
+        "created": 1796443159,
+        "model": "purkora-qwen",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "A local AI model is a model trained on a specific dataset and used to perform tasks like classification, prediction, or inference on a particular task."
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 24,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 34,
+          "total_tokens": 58
+        }
+      }
+    },
+    {
+      "phase": "warm_1",
+      "seconds": 0.40505313399989973,
+      "response": {
+        "id": "chatcmpl-GPSNJXEJPQX33E6V2BVBRMACPE",
+        "object": "chat.completion",
+        "created": 1796443160,
+        "model": "purkora-qwen",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "A local AI model is a model trained on a specific dataset and used to perform tasks like classification, prediction, or inference on a particular task."
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 24,
+          "prompt_tokens_details": {
+            "cached_tokens": 23
+          },
+          "completion_tokens": 34,
+          "total_tokens": 58
+        }
+      }
+    },
+    {
+      "phase": "warm_2",
+      "seconds": 0.4049747409999327,
+      "response": {
+        "id": "chatcmpl-WYBJPRWJJF6424XW44XHI6B6Z7",
+        "object": "chat.completion",
+        "created": 1796443160,
+        "model": "purkora-qwen",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "A local AI model is a model trained on a specific dataset and used to perform tasks like classification, prediction, or inference on a particular task."
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 24,
+          "prompt_tokens_details": {
+            "cached_tokens": 23
+          },
+          "completion_tokens": 34,
+          "total_tokens": 58
+        }
+      }
+    }
+  ]
+}

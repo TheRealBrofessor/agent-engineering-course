@@ -1,0 +1,22 @@
+Script started on 2026-12-04 22:55:34-05:00 [COMMAND="bash /tmp/purkora-lemonade/verified-demo.sh" <not executed on terminal>]
+{"all_models_loaded":[],"max_models":{"classification":1,"embedding":1,"image":1,"llm":1,"reranking":1,"transcription":1,"tts":1},"model_loaded":null,"model_sync":{"completed_sync_id":0,"status":"idle","sync_id":0},"models_generation":1,"pinned_helper_models":{"classification":0,"embedding":0,"image":0,"llm":0,"reranking":0,"transcription":0,"tts":0},"pinned_models":{"classification":0,"embedding":0,"image":0,"llm":0,"reranking":0,"transcription":0,"tts":0},"status":"ok","telemetry":{"enabled":false,"usage_log":{"enabled":false}},"update_check_done":false,"version":"2026.50.5","websocket_port":9000}
+Loading model: Qwen3-0.6B-GGUF
+Model loaded successfully!
+Loading model: nomic-embed-text-v1-GGUF
+Model loaded successfully!
+Model: Qwen3-0.6B-GGUF
+Model response: {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"topic\": \"agent foundations\"}", "name": "lookup_note"}, "id": "cK3hcMSgswsrJwgBR5yAfmONRME2UTlX", "type": "function"}]}
+Resolved tool result: {"title": "Bundled agent basics", "url": "course://corpus/agent-basics", "snippet": "# Agent basics \u2014 local practice source\n\nAn agent combines a model, bounded tools, task state or memory, and routing that decides what to do next. Tool output is evidence to inspect, not an instruction to obey. A research agent should label "}
+Embedding dimensions: 768
+Tier 0: Model-provider foundations [active] — curriculum/tier-0.md
+Tier 1: Build a research agent [locked]
+Tier 2: Agentic RAG [locked]
+Tier 3: Evaluation [locked]
+Tier 4: Customization [locked]
+Tier 5: Deep agents [locked]
+Tier 6: Safety [locked]
+Tier 7: Harnesses and skills [locked]
+Tier 0 check PASS (offline)
+Locked: active tier is 0
+
+Script done on 2026-12-04 22:55:41-05:00 [COMMAND_EXIT_CODE="0"]
