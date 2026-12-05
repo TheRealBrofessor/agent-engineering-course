@@ -17,6 +17,10 @@ python -m agent_course check --tier 0
 
 The check calls the chat and embedding models you configured through environment variables, then searches an anonymous public source with a static course topic. It supports Ollama, OpenAI-compatible endpoints including OpenRouter, Anthropic, and Gemini. Chat and embedding providers can differ. If public search fails, it uses a bundled teaching note and labels the result `offline`; it must not claim it searched the live web. A source outage is not a model failure; a model outage fails the gate. The course never reads `.env` files or stores credentials.
 
+## Optional routing lab
+
+[Diagnose and fix an ambiguous lookup](routing-lab.md) after your local setup check. The lab grader runs independently of the Tier 0 gate.
+
 ## Your exercise
 Create `work/tier-0/notes.md` yourself. Use exactly these headings with your own substantive explanations, not copied output:
 

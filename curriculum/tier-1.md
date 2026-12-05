@@ -2,6 +2,8 @@
 
 **Status:** runnable learner exercise; available only after Tier 0 is submitted. **Time:** plan roughly 1–2 hours, then extra time for debugging. Your Tier 0 preflight proves local resources work; it does not solve this challenge.
 
+If you want practice separating route selection from tool access, start with the [routing lab](routing-lab.md).
+
 ## What you will learn
 - Separate a model from tools, memory/state, and routing decisions.
 - Make a report agent search first, plan an outline, write sections, and track exact source provenance.

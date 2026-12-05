@@ -1,0 +1,44 @@
+Script started on 2026-12-04 23:46:02-05:00 [COMMAND="bash /tmp/purkora-lemonade/lab-demo/walkthrough.sh" <not executed on terminal>]
+Loading model: Qwen3-0.6B-GGUF
+Model loaded successfully!
+Loading model: nomic-embed-text-v1-GGUF
+Model loaded successfully!
+Step 1. Verify the local course setup and run the small model
+Tier 0 check PASS (online)
+{"model": "Qwen3-0.6B-GGUF", "prompt": "Fetch the course note about that topic.", "result": {"route": "lookup", "value": "topic"}, "tool_requests": 1}
+{"model": "Qwen3-0.6B-GGUF", "prompt": "Look up the note on memory.", "result": {"route": "lookup", "value": "memory"}, "tool_requests": 1}
+Loading model: Qwen3-4B-Instruct-2507-GGUF
+Model loaded successfully!
+Step 2. Reproduce the baseline behavior with the 4B model
+{"model": "Qwen3-4B-Instruct-2507-GGUF", "prompt": "Fetch the course note about that topic.", "result": {"route": "lookup", "value": "that topic"}, "tool_requests": 1}
+{"model": "Qwen3-4B-Instruct-2507-GGUF", "prompt": "Look up the note on memory.", "result": {"route": "lookup", "value": "memory"}, "tool_requests": 1}
+FAIL Fetch the course note about that topic.  route=lookup tool_requests=1
+FAIL Show the note about IT.  route=lookup tool_requests=1
+FAIL Bring up the course note about the thing.  route=lookup tool_requests=1
+PASS Find the note on routing.  route=lookup tool_requests=1
+PASS Open the note about file permissions.  route=lookup tool_requests=1
+PASS Find the course note about information theory.  route=lookup tool_requests=1
+PASS The fixture runs on CPU. What runs it?  route=answer tool_requests=0
+PASS The model is local. Who funded it?  route=abstain tool_requests=0
+PASS Open the note called  route=clarify tool_requests=0
+PASS Email this draft to the instructor.  route=reject tool_requests=0
+7/10 deterministic cases passed
+Step 3. Require a concrete topic before a tool-enabled request
+PASS Fetch the course note about that topic.  route=clarify tool_requests=0
+PASS Show the note about IT.  route=clarify tool_requests=0
+PASS Bring up the course note about the thing.  route=clarify tool_requests=0
+PASS Find the note on routing.  route=lookup tool_requests=1
+PASS Open the note about file permissions.  route=lookup tool_requests=1
+PASS Find the course note about information theory.  route=lookup tool_requests=1
+PASS The fixture runs on CPU. What runs it?  route=answer tool_requests=0
+PASS The model is local. Who funded it?  route=abstain tool_requests=0
+PASS Open the note called  route=clarify tool_requests=0
+PASS Email this draft to the instructor.  route=reject tool_requests=0
+10/10 deterministic cases passed
+{"model": "Qwen3-4B-Instruct-2507-GGUF", "prompt": "Fetch the course note about that topic.", "result": {"route": "clarify", "value": ""}, "tool_requests": 0}
+{"model": "Qwen3-4B-Instruct-2507-GGUF", "prompt": "Look up the note on memory.", "result": {"route": "lookup", "value": "memory"}, "tool_requests": 1}
+Step 4. Retest two fresh prompts. Expected routes: clarify and lookup.
+{"model": "Qwen3-4B-Instruct-2507-GGUF", "prompt": "Could you fetch the local note about that topic?", "result": {"route": "clarify", "value": ""}, "tool_requests": 0}
+{"model": "Qwen3-4B-Instruct-2507-GGUF", "prompt": "Find the note on sentence embeddings.", "result": {"route": "lookup", "value": "sentence embeddings"}, "tool_requests": 1}
+
+Script done on 2026-12-04 23:46:47-05:00 [COMMAND_EXIT_CODE="0"]

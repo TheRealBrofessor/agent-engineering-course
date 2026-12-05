@@ -60,6 +60,10 @@ Implementation evidence and a new-session prompt live in `PROGRESS.md` and `HAND
 
 Made with ❤️ by Kool Kat Moe D 🐾🏴‍☠️❤️🏴‍☠️
 
+## Routing practice
+
+The optional [routing lab](curriculum/routing-lab.md) compares two local models, asks you to write a lookup policy, and grades the policy before you retest it live.
+
 ## Architecture
 
 The course CLI checks the current tier against a local completion ledger before it runs any validator. Tier 0 checks a local model's structured call to the packaged foundations note, an embedding response, and a labeled source route. Model requests go to the configured inference endpoint. Public source retrieval can use the system's network proxy and falls back to the bundled note. Tier 1 runs the learner's report agent against sourced and no-source fixtures, then checks its declared and observed citations. Explicit attestation and learner evidence are required before the ledger promotes a tier.

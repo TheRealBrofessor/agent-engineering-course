@@ -41,7 +41,10 @@ LOOKUP_TOOL = {
 }
 
 
-def route_course_prompt(prompt: str, model: str, complete: Callable[[dict], dict]) -> dict:
+def route_course_prompt(
+    prompt: str, model: str, complete: Callable[[dict], dict], *,
+    allow_lookup: Callable[[str, str], bool] | None = None,
+) -> dict:
     """Return a checked route. The caller supplies the local completion transport."""
     request = {"model": model, "temperature": 0, "max_tokens": 128, "stream": False}
     messages = [
@@ -66,6 +69,8 @@ def route_course_prompt(prompt: str, model: str, complete: Callable[[dict], dict
     if route not in {"lookup", "answer"} and value:
         raise ValueError("Unexpected value for this route")
     if route == "lookup":
+        if allow_lookup is not None and allow_lookup(prompt, value) is not True:
+            return {"route": "clarify", "value": ""}
         response = complete({
             **request,
             "messages": [{"role": "user", "content": f"Call lookup_note for exactly this topic: {json.dumps(value)} /no_think"}],
