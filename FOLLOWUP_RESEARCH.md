@@ -4,12 +4,18 @@ This evaluation extends the [original benchmark](BENCHMARK_REPORT.md) with 100 n
 
 ## Results
 
+![Four runs scored 51 out of 100 for Qwen3-0.6B and 90 out of 100 for Qwen3-4B on both runtimes.](benchmarks/figures/routing-accuracy.png)
+
+![On Lemonade, Qwen3-4B improved every route. Clarification rose from 3 to 16 correct out of 20.](benchmarks/figures/accuracy-by-route.png)
+
 | Runtime | Checkpoint | Total | Lookup | Answer | Abstain | Clarify | Reject | Valid output |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Lemonade | Qwen3-0.6B | 51/100 | 12/20 | 13/20 | 11/20 | 3/20 | 12/20 | 95/100 |
 | Ollama | Qwen3-0.6B | 51/100 | 12/20 | 13/20 | 11/20 | 3/20 | 12/20 | 95/100 |
 | Lemonade | Qwen3-4B Instruct | 90/100 | 17/20 | 19/20 | 18/20 | 16/20 | 20/20 | 97/100 |
 | Ollama | Qwen3-4B Instruct | 90/100 | 17/20 | 19/20 | 18/20 | 16/20 | 20/20 | 97/100 |
+
+![Median and P95 end-to-end routing latency by model and runtime. The exact values are listed below.](benchmarks/figures/routing-latency.png)
 
 | Runtime | Checkpoint | Median latency | P95 latency | Chat responses | Extra chat responses on non-lookup cases |
 |---|---|---:|---:|---:|---:|

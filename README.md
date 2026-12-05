@@ -60,6 +60,12 @@ Implementation evidence and a new-session prompt live in `PROGRESS.md` and `HAND
 
 Made with ❤️ by Kool Kat Moe D 🐾🏴‍☠️❤️🏴‍☠️
 
+## CPU benchmarks
+
+On a 100-prompt synthetic routing set, Qwen3-0.6B passed 51 cases and Qwen3-4B Instruct passed 90 on both Lemonade and Ollama. Each configuration was run once on the same AMD EPYC CPU. The [full study](FOLLOWUP_RESEARCH.md) includes route-level scores, latency charts, and raw runs.
+
+[![Routing benchmark results by model and runtime.](benchmarks/figures/routing-accuracy.png)](FOLLOWUP_RESEARCH.md)
+
 ## Routing practice
 
 The optional [routing lab](curriculum/routing-lab.md) compares two local models, asks you to write a lookup policy, and grades the policy before you retest it live.

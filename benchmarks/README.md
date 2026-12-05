@@ -33,3 +33,15 @@ For the tool execution demo, configure the Lemonade environment as in the main R
 To repeat the alternate-model comparison, pull Lemonade's `Qwen3-4B-Instruct-2507-GGUF` and import the identical Q4_K_M GGUF into Ollama. Keep the embedding model, CPU parameters, prompts, and scorer fixed. The 4B checkpoint is a separate candidate rather than a replacement for the README's small-model preflight.
 
 For an isolated cold/warm latency probe, start a fresh CPU runtime with the model files cached and no model loaded. Run `python -m benchmarks.runtime_probe --pid PID --base-url URL --model ID`. It includes model loading in the first request, records two warm requests, and samples process-tree RSS. RSS includes shared mappings and can miss short spikes or processes hidden by the execution environment. Check the sample against engine allocations before reporting peak memory.
+
+
+## Regenerate the figures
+
+Run from the repository root in an environment with Matplotlib available. The learner CLI does not require Matplotlib.
+
+```bash
+python -m benchmarks.analyze_followup > /tmp/academy-benchmark-summary.json
+python -m benchmarks.plot_followup --summary /tmp/academy-benchmark-summary.json
+```
+
+The PNG figures use the recorded per-route scores and end-to-end latency quantiles. The [study](../FOLLOWUP_RESEARCH.md) retains exact values in tables.
