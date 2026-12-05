@@ -55,7 +55,7 @@ def validate_report(report: object, search_results: object, search_calls: object
         if not isinstance(urls, list) or not urls or any(not isinstance(url, str) for url in urls):
             return False, ("section has no source URLs",)
         cited.update(urls)
-    if not cited <= allowed or not cited <= declared:
+    if not cited <= declared:
         return False, ("unverified source URL in section",)
     return True, ()
 

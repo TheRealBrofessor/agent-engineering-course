@@ -73,10 +73,11 @@ class ModelConfig:
         base = self._base(provider, self.chat_base_url)
         tool = {"name": "lookup_note", "description": "Find a named note",
                 "parameters": {"type": "object", "properties": {"topic": {"type": "string"}}, "required": ["topic"]}}
+        prompt = "Use lookup_note to find an agent foundations note; do not answer directly."
         if provider == "ollama":
             return f"{base}/api/chat", {
                 "model": self.chat_model, "stream": False,
-                "messages": [{"role": "user", "content": "Use lookup_note to find an agent foundations note; do not answer directly."}],
+                "messages": [{"role": "user", "content": prompt}],
                 "tools": [{"type": "function", "function": tool}],
                 "options": {"temperature": 0, "num_predict": 96},
             }, {}
@@ -91,18 +92,18 @@ class ModelConfig:
                 payload["max_tokens"] = 256
                 if self.chat_model == "Qwen3-0.6B-GGUF":
                     payload["messages"][0]["content"] += " /no_think"
-                return f"{base}/chat/completions", payload, {}
-            return f"{base}/chat/completions", payload, self._bearer(self.chat_api_key)
+            headers = {} if provider == "lemonade" else self._bearer(self.chat_api_key)
+            return f"{base}/chat/completions", payload, headers
         if provider == "anthropic":
             anthropic_tool = {"name": tool["name"], "description": tool["description"], "input_schema": tool["parameters"]}
             return f"{base}/v1/messages", {
                 "model": self.chat_model, "max_tokens": 96,
-                "messages": [{"role": "user", "content": "Use lookup_note to find an agent foundations note; do not answer directly."}],
+                "messages": [{"role": "user", "content": prompt}],
                 "tools": [anthropic_tool],
             }, self._anthropic_headers(self.chat_api_key)
         model = quote(self.chat_model, safe="")
         return f"{base}/models/{model}:generateContent", {
-            "contents": [{"role": "user", "parts": [{"text": "Use lookup_note to find an agent foundations note; do not answer directly."}]}],
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "tools": [{"function_declarations": [tool]}],
         }, self._google_headers(self.chat_api_key)
 

@@ -43,6 +43,6 @@ When search returns no records, use `status="insufficient_sources"` with empty `
 ## Promotion rubric
 The automatic gate checks observed search/model use, a nonempty sourced outline and section, exact source-URL provenance, and no-source abstention. Your notes must contain the three headings above. You must personally judge clarity, relevance, factual accuracy, and whether your live run really used the source route you described; a structural fixture test cannot guarantee these.
 
-**Next:** Tier 2 introduces retrieval from a local knowledge base, but its lab/validator is a later milestone. The roadmap is visible; promotion to Tier 2 will fail closed until that lab exists.
+**Next:** After your submission passes, open [Tier 2 — Agentic RAG](tier-2.md). Your Tier 1 agent searched for sources before writing. In Tier 2, you decide when retrieval is useful, cite a local source by ID, and return `no_answer` when the available evidence falls short.
 
 Made with ❤️ by Kool Kat Moe D 🐾🏴‍☠️❤️🏴‍☠️

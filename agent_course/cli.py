@@ -49,8 +49,9 @@ def _evidence_in_tier(root: Path, tier: int, evidence: Path) -> Path:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     root = args.root.resolve()
+    state_path = root / ".course" / "state.json"
     try:
-        records = read_state(root / ".course" / "state.json")
+        records = read_state(state_path)
         active = len(records)
         if args.command == "status":
             for tier in TIERS:
@@ -85,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
         if not valid:
             print(f"Tier {args.tier} FAIL: {reason}")
             return 1
-        record_completion(root / ".course" / "state.json", args.tier, evidence, result.mode)
+        record_completion(state_path, args.tier, evidence, result.mode)
         print(f"Tier {args.tier} completed ({result.mode}); Tier {args.tier + 1} unlocked" if args.tier + 1 < len(TIERS)
               else f"Tier {args.tier} completed; course finished")
         return 0
