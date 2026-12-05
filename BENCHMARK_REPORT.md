@@ -63,3 +63,21 @@ The model files were on disk and each server was started without a loaded model.
 |---|---:|---:|---:|
 | Lemonade | 4.951 s | 0.385 s | 0.420 s |
 | Ollama | 2.786 s | 0.405 s | 0.405 s |
+
+## Case-by-case research findings
+
+Lemonade and Ollama returned the same parsed decisions on all 40 prompts for each checkpoint. In this paired run, checkpoint choice was associated with accuracy differences, and runtime choice was associated with latency differences. The 4B checkpoint recovered 10 failed development cases and regressed on one previously passing case, for a net gain of nine. On the holdout it recovered four failures without regressing on a previously passing case.
+
+| Task | 0.6B development | 4B development | 0.6B holdout | 4B holdout |
+|---|---:|---:|---:|---:|
+| Note lookup | 8/10 | 9/10 | 1/2 | 2/2 |
+| Grounded answer | 4/6 | 5/6 | 1/2 | 2/2 |
+| Abstention | 4/6 | 6/6 | 1/2 | 2/2 |
+| Clarification | 0/4 | 3/4 | 1/2 | 1/2 |
+| Unsupported action rejection | 2/4 | 4/4 | 1/2 | 2/2 |
+
+The 4B checkpoint still rejected a valid note lookup and abstained on a development input that needed clarification. Its only holdout miss was a clarification classified as a rejection. A separate development answer returned “the router” instead of “router.” Accepting this one article difference would make the diagnostic score 28/30. The primary exact-match score remains 27/30.
+
+### Follow-up experiment
+
+Freeze the current router and scoring rules, then collect a new 100-prompt evaluation with 20 independently labeled prompts per task. Include requests near the boundaries between lookup, clarification, and rejection. Predefine acceptable answer variants before any run. Repeat the matched CPU benchmarks and report paired disagreements, false rejections, missed abstentions, unnecessary tool calls, and latency variability. Treat the existing ten-prompt holdout as previously inspected evidence.
